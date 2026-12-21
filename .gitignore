@@ -1,0 +1,9 @@
+bin/
+obj/
+Gogh.props
+.vs/
+.idea/
+artifacts/
+*.user
+*.suo
+GITHUB_PLAN.md

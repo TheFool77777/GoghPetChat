@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>GoghPetChat</AssemblyName>
+    <RootNamespace>GoghPetChat</RootNamespace>
+    <Version>$(GoghPetChatVersion)</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="MelonLoader"><HintPath>$(MelonNet6Dir)\MelonLoader.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(MelonNet6Dir)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppInterop.Runtime"><HintPath>$(MelonNet6Dir)\Il2CppInterop.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppInterop.Common"><HintPath>$(MelonNet6Dir)\Il2CppInterop.Common.dll</HintPath><Private>false</Private></Reference>
+
+    <Reference Include="Il2Cppmscorlib"><HintPath>$(Il2CppAsmDir)\Il2Cppmscorlib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppSystem"><HintPath>$(Il2CppAsmDir)\Il2CppSystem.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppSystem.Core"><HintPath>$(Il2CppAsmDir)\Il2CppSystem.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppStateVariable"><HintPath>$(Il2CppAsmDir)\Il2CppStateVariable.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppR3"><HintPath>$(Il2CppAsmDir)\Il2CppR3.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppDomainAssemblyDefinition"><HintPath>$(Il2CppAsmDir)\Il2CppDomainAssemblyDefinition.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppBehaviourAssemblyDefinition"><HintPath>$(Il2CppAsmDir)\Il2CppBehaviourAssemblyDefinition.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppViewAssemblyDefinition"><HintPath>$(Il2CppAsmDir)\Il2CppViewAssemblyDefinition.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppPresenterAssemblyDefinition"><HintPath>$(Il2CppAsmDir)\Il2CppPresenterAssemblyDefinition.dll</HintPath><Private>false</Private></Reference>
+
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(Il2CppAsmDir)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(Il2CppAsmDir)\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>$(Il2CppAsmDir)\UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(Il2CppAsmDir)\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(Il2CppAsmDir)\Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.InputSystem"><HintPath>$(Il2CppAsmDir)\Unity.InputSystem.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <Target Name="DeployToGame" AfterTargets="Build" Condition="'$(DeployToGame)' == 'true'">
+    <MakeDir Directories="$(GoghDir)\Mods" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GoghDir)\Mods" />
+    <Message Importance="high" Text="GoghPetChat deployed to $(GoghDir)\Mods" />
+  </Target>
+
+</Project>
