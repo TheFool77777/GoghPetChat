@@ -136,6 +136,15 @@ MelonLoader を入れた状態でゲームを一度起動し、メイン画面�
 Mods\GoghPetChat.dll
 ```
 
+## ほかの Mod
+
+ほかの gogh 向け Mod です。導入方法はどれも同じで、同じ `Mods` フォルダに DLL を入れれば一緒に使えます：
+
+| Mod | 内容 | ダウンロード |
+|---|---|---|
+| [GoghUnlimitedText](https://github.com/TheFool77777/GoghUnlimitedText) | チャット・プロフィール・ミッションの文字数制限をなくします | [ZIP](https://github.com/TheFool77777/GoghUnlimitedText/releases/latest/download/GoghUnlimitedText.zip) |
+| [freecam](https://github.com/TheFool77777/freecam) | ルームのカメラ範囲の制限をなくし、ソロでもマルチでも自由に引いたり動かしたりできます | [ZIP](https://github.com/TheFool77777/freecam/releases/latest/download/freecam.zip) |
+
 ## 作者
 
 **yakou**
