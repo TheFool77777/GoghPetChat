@@ -24,8 +24,8 @@ namespace GoghPetChat
         private bool _adjusted;
         private bool _registered;
         private bool _disposed;
-        private float _nextVisibleQueryTime;
-        private Rect _visibleRect;
+        private static float _nextVisibleQueryTime;
+        private static Rect _visibleRect;
 
         public bool IsFlipped => _flipped;
 
@@ -194,8 +194,28 @@ namespace GoghPetChat
             return t != null ? t.GetComponent<RectTransform>() : null;
         }
 
+        internal static void InvalidateVisibleRect() => _nextVisibleQueryTime = 0f;
+
+        // Game window's client area in desktop pixels (top-left origin)
+        internal static bool TryGetClientScreenRect(out RectInt rect)
+        {
+            rect = default;
+            try
+            {
+                IntPtr hwnd = GetUnityWindow();
+                if (hwnd == IntPtr.Zero || !GetClientRect(hwnd, out RECT client))
+                    return false;
+                var origin = new POINT();
+                if (!ClientToScreen(hwnd, ref origin))
+                    return false;
+                rect = new RectInt(origin.X, origin.Y, client.Right - client.Left, client.Bottom - client.Top);
+                return rect.width > 0 && rect.height > 0;
+            }
+            catch { return false; }
+        }
+
         // Visible part of the Unity screen (bottom-left origin): screen ∩ monitor work area, minus a bottom taskbar
-        private Rect GetVisibleRect()
+        internal static Rect GetVisibleRect()
         {
             if (Time.unscaledTime < _nextVisibleQueryTime)
                 return _visibleRect;

@@ -14,7 +14,7 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <GoghPetChatVersion>1.0.0</GoghPetChatVersion>
+    <GoghPetChatVersion>1.0.1</GoghPetChatVersion>
     <Authors>yakou</Authors>
     <RepositoryUrl>https://github.com/TheFool77777/GoghPetChat</RepositoryUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>

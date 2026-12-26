@@ -22,7 +22,7 @@ using MelonLoader;
 using UnityEngine;
 using UnityEngine.UI;
 
-[assembly: MelonInfo(typeof(GoghPetChat.GoghPetChatMod), "GoghPetChat", "1.0.0", "yakou")]
+[assembly: MelonInfo(typeof(GoghPetChat.GoghPetChatMod), "GoghPetChat", "1.0.1", "yakou")]
 [assembly: MelonGame("gogh Japan", "gogh")]
 
 namespace GoghPetChat
@@ -64,6 +64,7 @@ namespace GoghPetChat
         internal static CompanionHeadPlates HeadPlates;
         internal static CompanionMissionEditor MissionEditor;
         internal static CompanionMenuPlacement MenuPlacement;
+        internal static CompanionStripRescue StripRescue;
 
         public override void OnInitializeMelon()
         {
@@ -129,7 +130,7 @@ namespace GoghPetChat
             Apply(typeof(DesktopCompanionEmoteButtonObjectPresenter), nameof(DesktopCompanionEmoteButtonObjectPresenter.StartLifeCycle),
                 Type.EmptyTypes, null, nameof(Patches.CompanionEmoteButtonPresenter_StartLifeCycle_Postfix));
 
-            Log.Msg($"GoghPetChat v1.0.0 by yakou loaded ({applied}/{total} patches applied).");
+            Log.Msg($"GoghPetChat v1.0.1 by yakou loaded ({applied}/{total} patches applied).");
         }
 
         public override void OnLateUpdate()
@@ -143,6 +144,8 @@ namespace GoghPetChat
                     return;
 
                 EnsureCompanionComponents();
+                // First, so bubbles follow the corrected roommate positions in the same frame
+                StripRescue?.Tick();
                 // Order matters: editor places itself over the head, plates avoid it, menu flips above both
                 MissionEditor?.Tick();
                 HeadPlates?.Tick();
@@ -170,6 +173,9 @@ namespace GoghPetChat
             if (MenuPlacement == null)
                 MenuPlacement = new CompanionMenuPlacement(ActiveFrameView);
 
+            if (StripRescue == null)
+                StripRescue = new CompanionStripRescue(ActiveFrameView);
+
             MissionEditor.EnsureToolbarButton();
         }
 
@@ -179,6 +185,7 @@ namespace GoghPetChat
             try { MissionEditor?.Dispose(); } catch { }
             try { HeadPlates?.Dispose(); } catch { }
             MenuPlacement = null;
+            StripRescue = null;
             MissionEditor = null;
             HeadPlates = null;
             ActiveFrameView = null;

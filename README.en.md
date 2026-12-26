@@ -47,6 +47,10 @@ In the original game, when the companion stands at the very bottom of the screen
 
 ![Toolbar moved above the head](docs/toolbar-flip.png)
 
+### Fix: roommates sinking below the screen
+
+In the original game, switching to desktop companion mode could drop the row of roommates below the screen, six-dot handle included, with no way to pull them back up. Now they stand above the taskbar, and the handle always stays where you can reach it.
+
 ### Doesn't get in the way
 
 - The six-dot drag handle of the roommate row and the ✕ hide button stay on top and are never covered by bubbles (see the roommate screenshot above).
@@ -103,7 +107,7 @@ In desktop companion mode, a cloud button appears at the right end of the toolba
 You can also search `MelonLoader\Logs` for:
 
 ```text
-GoghPetChat v1.0.0 by yakou loaded
+GoghPetChat v1.0.1 by yakou loaded
 ```
 
 ## FAQ

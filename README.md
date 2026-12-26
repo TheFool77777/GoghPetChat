@@ -47,6 +47,10 @@ GoghPetChat 是給 gogh **桌寵模式** 用的小模組。原本只有在房間
 
 ![工具列自動移到頭上](docs/toolbar-flip.png)
 
+### 修正：切換桌寵後，室友沉到螢幕最下面
+
+原本切換到桌寵模式時，室友那一排有時會沉到螢幕下方，連六點把手都找不到，沒辦法拉回來。現在室友會站在工作列上方，六點把手也會留在看得到的地方。
+
 ### 不影響原本的操作
 
 - 室友那排的六點拖曳把手、隱藏室友的 ✕ 按鈕會保持在最上層，不會被對話框擋住（見上方室友截圖）。
@@ -103,7 +107,7 @@ gogh 資料夾\Mods\GoghPetChat.dll
 也可以在 `MelonLoader\Logs` 裡搜尋：
 
 ```text
-GoghPetChat v1.0.0 by yakou loaded
+GoghPetChat v1.0.1 by yakou loaded
 ```
 
 ## 常見問題
